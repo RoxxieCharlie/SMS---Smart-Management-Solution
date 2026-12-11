@@ -1,0 +1,67 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+<script>(function(){var t=localStorage.getItem('sms-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}SMS{% endblock %}</title>
+
+    {% block base_css %}
+    <link rel="stylesheet" href="{% static 'store/css/base_v2.css' %}">
+    <link rel="stylesheet" href="{% static 'store/css/sidebar_v2.css' %}">
+    {% endblock %}
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="ui">
+<div class="mobile-shell">
+    <button class="mobile-shell__toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-mobile-nav-toggle>
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="mobile-shell__brand">
+  <img src="{% static 'store/img/sms_logo_mark.svg' %}" alt="SMS" width="26" height="26" style="border-radius:8px;vertical-align:middle;margin-right:8px;">SMS
+</div>
+</div>
+<button class="mobile-overlay" type="button" hidden aria-label="Close navigation" data-mobile-nav-close></button>
+<div class="layout">
+    {% block sidebar %}
+    {% include "store/includes/sidebar_v2.html" with sidebar_variant="storekeeper" %}
+    {% endblock %}
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% if messages %}
+<div id="djMessages" hidden data-redirect-url="{{ modal_redirect_url|default:'' }}">
+    {% for message in messages %}
+    <div class="dj-msg" data-tags="{{ message.tags|default:'' }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+<div id="appModal" class="app-modal" hidden aria-hidden="true">
+    <div class="app-modal__overlay" data-modal-close></div>
+    <div class="app-modal__card" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+        <div class="app-modal__head">
+            <div class="app-modal__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
+            <div class="app-modal__titles">
+                <div id="appModalTitle" class="app-modal__title">Notice</div>
+                <div class="app-modal__subtitle" id="appModalSubtitle"></div>
+            </div>
+            <button class="app-modal__close" type="button" data-modal-close aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="app-modal__body" id="appModalBody"></div>
+        <div class="app-modal__actions">
+            <button type="button" class="app-modal__btn" data-modal-close>Okay</button>
+        </div>
+    </div>
+</div>
+<script src="{% static 'store/js/modal_v2.js' %}?v=20260322"></script>
+<script src="{% static 'store/js/store_live_updates.js' %}"></script>
+<script src="{% static 'store/js/mobile_shell_v2.js' %}"></script>
+{% block extra_js %}{% endblock %}
+<script src="{% static 'store/js/theme_v2.js' %}"></script>
+</body>
+</html>

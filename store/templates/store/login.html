@@ -1,0 +1,82 @@
+<!doctype html>
+{% load static %}
+
+<html lang="en">
+<head>
+<script>(function(){var t=localStorage.getItem('sms-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - SMS</title>
+    <link rel="stylesheet" href="{% static 'store/css/login.css' %}?v=20260407">
+</head>
+<body class="login-ui">
+<main class="login-shell">
+    <section class="login-card" aria-label="Login">
+        <div class="login-brand">
+            <img src="{% static 'store/img/sms_logo_mark.svg' %}" alt="SMS" class="login-brand__mark" width="48" height="48">
+            <div>
+                <p class="login-brand__kicker">Smart Management Solution</p>
+                <h1 class="login-title">Welcome back</h1>
+            </div>
+        </div>
+
+        <p class="login-subtitle">Sign in to continue to SMS.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="login-error" role="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form class="login-form" method="post" novalidate>
+            {% csrf_token %}
+
+            <label class="login-field">
+                <span>Username</span>
+                <input
+                    type="text"
+                    name="username"
+                    autocomplete="username"
+                    placeholder="Enter username"
+                    required
+                    value="{{ form.username.value|default_if_none:'' }}"
+                >
+            </label>
+
+            <label class="login-field">
+                <span>Password</span>
+                <div class="login-password">
+                    <input
+                        id="passwordInput"
+                        type="password"
+                        name="password"
+                        autocomplete="current-password"
+                        placeholder="Enter password"
+                        required
+                    >
+                    <button type="button" data-toggle-password aria-label="Toggle password">Show</button>
+                </div>
+            </label>
+
+            {% if form.errors %}
+                <div class="login-error" role="alert">Invalid username or password.</div>
+            {% endif %}
+
+            <button class="login-button" type="submit">Log In</button>
+        </form>
+    </section>
+
+    <section class="login-visual" aria-hidden="true">
+        <div class="login-visual__orb"></div>
+        <div class="login-visual__panel">
+            <span>Your optimised store solution</span>
+            <strong>SMS</strong>
+            <em>Smart Management Solution</em>
+        </div>
+    </section>
+</main>
+
+<script src="{% static 'store/js/login.js' %}?v=20260407"></script>
+<script src="{% static 'store/js/theme_v2.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+<script>(function(){var t=localStorage.getItem('sms-theme');if(!t)t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SMS - Smart Management Solution</title>
+    <link rel="stylesheet" href="{% static 'store/css/landing.css' %}?v=20260407b">
+</head>
+<body class="landing-ui">
+<main class="landing-shell">
+    <header class="landing-nav">
+        <a class="landing-brand" href="{% url 'store:landing' %}" aria-label="SMS home">
+            <img src="{% static 'store/img/sms_logo_mark.svg' %}" alt="SMS" class="landing-brand__mark" width="42" height="42">
+            <span>SMS</span>
+        </a>
+        <nav class="landing-links" aria-label="Landing navigation">
+            <a href="#features">Features</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#control">Control</a>
+        </nav>
+        <a class="landing-login" href="{% url 'store:login' %}">Login</a>
+    </header>
+
+    <section class="landing-hero">
+        <div class="landing-hero__content">
+            <p class="landing-kicker">Your optimised store solution</p>
+            <h1>Control stock. Track requests. Stop loss.</h1>
+            <p class="landing-copy">
+                SMS gives your store a cleaner workflow for requests, fulfillment, stock-in,
+                inventory visibility, and audit history.
+            </p>
+            <div class="landing-actions">
+                <a class="landing-button landing-button--primary" href="{% url 'store:login' %}">Open SMS</a>
+                <a class="landing-button landing-button--ghost" href="#features">See features</a>
+            </div>
+        </div>
+
+        <aside class="landing-hero__card" aria-label="System summary">
+            <span>Smart Management Solution</span>
+            <strong>SMS</strong>
+            <em>Inventory, requests, and history in one place.</em>
+        </aside>
+    </section>
+
+    <section class="landing-stats" aria-label="System areas">
+        <article>
+            <strong>Inventory</strong>
+            <span>Know what is available, low, or out.</span>
+        </article>
+        <article>
+            <strong>Requests</strong>
+            <span>Submit, fulfill, edit, and track requests.</span>
+        </article>
+        <article>
+            <strong>History</strong>
+            <span>Review issuance, stock-in, and activity trails.</span>
+        </article>
+    </section>
+
+    <section id="features" class="landing-section">
+        <div class="landing-section__head">
+            <p>Features</p>
+            <h2>Built for daily store operations.</h2>
+        </div>
+        <div class="landing-cards">
+            <article>
+                <span>01</span>
+                <h3>Request flow</h3>
+                <p>Staff submit material requests while storekeepers manage fulfillment from a clear queue.</p>
+            </article>
+            <article>
+                <span>02</span>
+                <h3>Stock visibility</h3>
+                <p>Track item quantities, low-stock conditions, stock-outs, and stock-in records.</p>
+            </article>
+            <article>
+                <span>03</span>
+                <h3>Audit history</h3>
+                <p>Keep traceable records for fulfillment edits, issuance, stock-in, and recent activity.</p>
+            </article>
+            <article>
+                <span>04</span>
+                <h3>Role access</h3>
+                <p>Separate dashboards and actions for staff, storekeepers, and management users.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="workflow" class="landing-section landing-workflow">
+        <div class="landing-section__head">
+            <p>Workflow</p>
+            <h2>Simple path from request to record.</h2>
+        </div>
+        <div class="landing-steps">
+            <article><span>1</span><p>Staff creates and submits a request.</p></article>
+            <article><span>2</span><p>Storekeeper fulfills from available stock.</p></article>
+            <article><span>3</span><p>Inventory and activity update automatically.</p></article>
+            <article><span>4</span><p>History remains available for review and reporting.</p></article>
+        </div>
+    </section>
+
+    <section id="control" class="landing-control">
+        <div>
+            <p>Control</p>
+            <h2>One system for accountability.</h2>
+            <span>Use SMS to reduce missing stock, clarify responsibility, and keep material movement visible.</span>
+        </div>
+        <a class="landing-button landing-button--primary" href="{% url 'store:login' %}">Login</a>
+    </section>
+
+    <footer class="landing-footer">
+        <span>SMS - Smart Management Solution</span>
+        <a href="{% url 'store:login' %}">Login</a>
+    </footer>
+</main>
+<script src="{% static 'store/js/theme_v2.js' %}"></script>
+</body>
+</html>
